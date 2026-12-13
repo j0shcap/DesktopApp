@@ -1,21 +1,34 @@
 {
-  "name": "desktopapp",
+  "name": "home-desktop",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "private": true,
+  "main": "dist/main.cjs",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "electron:build": "esbuild src/main.ts --bundle --platform=node --external:electron --format=cjs --outfile=dist/main.cjs",
+    "dev": "npm run electron:build && electron .",
+    "electron:package": "npm run electron:build && electron-builder"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
+  "build": {
+    "appId": "com.homelab.desktop",
+    "productName": "Home",
+    "directories": {
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "package.json"
+    ],
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "icon": "build/icons"
+    }
+  },
   "devDependencies": {
-    "@types/node": "^26.6.12",
-    "concurrently": "^10.1.0",
     "electron": "^45.7.0",
-    "typescript": "^7.0.2",
-    "vite": "^8.4.2",
-    "wait-on": "^9.5.1"
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2"
   }
 }

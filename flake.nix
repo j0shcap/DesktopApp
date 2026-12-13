@@ -14,6 +14,27 @@
             typescript
             typescript-language-server
           ];
+          buildInputs = with pkgs; [
+            nspr
+            nss
+            gtk3
+            glib
+            dbus
+            atk
+            at-spi2-atk
+            cups
+            libdrm
+            mesa
+            alsa-lib
+            libxkbcommon
+            xorg.libX11
+            xorg.libXcomposite
+            xorg.libXdamage
+            xorg.libXext
+            xorg.libXfixes
+            xorg.libXrandr
+            xorg.libxcb
+          ];
         };
       });
     };
